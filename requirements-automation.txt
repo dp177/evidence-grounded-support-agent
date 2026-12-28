@@ -1,0 +1,11 @@
+# Automation layer (Project 1). Kept separate from requirements.txt so the
+# original pipeline install is unchanged.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+psycopg[binary]>=3.2
+httpx>=0.27
+pytest>=8.0
+# Embedded PostgreSQL 16 for tests and for a zero-install local demo.
+# Production points AUTOMATION_DSN at a normal PostgreSQL instance.
+pgserver>=0.1
