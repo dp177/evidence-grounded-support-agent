@@ -73,3 +73,13 @@ Reason: email-to-action with an LLM is a tutorial until it can say how often it 
 right, on which fields, and when it refuses. Whole-record accuracy is the headline
 metric because a record with one wrong field is a wrong record.
 
+## D8 - Local or free-tier inference only; no paid credits
+
+Every model call in these projects goes through an adapter with a local Ollama backend
+as the default and a free-tier hosted backend as an option. No paid API credits, no
+paid infrastructure.
+
+Reason: the owner's constraint for this build, and it keeps the demo reproducible by
+anyone who clones the repo. The adapter also makes the eval harness able to run a
+deterministic stub model in CI.
+
