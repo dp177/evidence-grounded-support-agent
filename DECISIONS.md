@@ -44,3 +44,14 @@ Reason: the review's finding, and the honest read of the repo, is that the AI si
 already the strongest part and the missing half is everything around it. Adding another
 model feature would not answer the interview question this project exists to answer.
 
+## D5 - Webhooks are acknowledged only after durable persistence
+
+In Project 2 the webhook handler verifies the signature, normalises events, and inside
+one transaction persists each event once and enqueues a job; it returns 200 after that
+commit. No LLM call and no CRM call happens inside the request.
+
+Reason: an upstream provider retries anything it does not see acknowledged, and a slow
+request is indistinguishable from a lost one. Doing the work later, from a durable row,
+is what makes at-least-once delivery survivable; doing it inside the request makes
+timeouts create duplicates.
+
