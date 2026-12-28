@@ -9,6 +9,30 @@
 
 ---
 
+## ⚙️ Automation layer (2026-12)
+
+The pipeline in this repo answers one message at a time in memory. [`automation/`](automation/)
+turns it into an automation system: a durable queue, a human review queue with one-winner
+decisions, idempotent dispatch, and an eval harness that scores every run.
+
+- Design review that set the scope: [`docs/design-review.md`](docs/design-review.md)
+- Decisions and reasons: [`DECISIONS.md`](DECISIONS.md) (D1-D10)
+- How it works and what the tests prove: [`docs/automation.md`](docs/automation.md)
+- Measured numbers: [`docs/real-pipeline-numbers.txt`](docs/real-pipeline-numbers.txt)
+
+```bash
+pip install -r requirements-automation.txt
+python3 -m pytest tests_automation -q     # 18 tests, real PostgreSQL 16, no install
+python3 scripts/demo_automation.py        # end-to-end run with the audit trail
+python3 scripts/eval_real_pipeline.py     # cross-validated accuracy and the gate curve
+```
+
+Headline, honestly: 61.1% 14-way intent accuracy [53.8-68.1] out of fold on 175 adjudicated
+messages, and at the calibrated gate threshold 33.1% of messages auto-answer at 93.1%
+accuracy [83.6-97.3]. The LLM generator is not wired in yet; that is a TF-IDF baseline.
+
+---
+
 # 📖 Table of Contents
 
 | # | Chapter | Section |
