@@ -34,3 +34,13 @@ Reason: the project is about reliable, auditable automation, and a real send to 
 customer cannot be undone. A sink proves the same state machine, retry and idempotency
 paths without spending money or risking an unintended message to a stranger.
 
+## D4 - Project 1 scope is operational reliability, not more AI
+
+The existing pipeline (classification, hybrid retrieval with RRF, grounded generation,
+gate checks, eval harness) is kept as-is. New work is persistence, the review queue,
+concurrent decisions, dispatch, retries and audit.
+
+Reason: the review's finding, and the honest read of the repo, is that the AI side is
+already the strongest part and the missing half is everything around it. Adding another
+model feature would not answer the interview question this project exists to answer.
+
