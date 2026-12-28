@@ -1,0 +1,20 @@
+# Blueprint for the automation layer only. Creating the services needs the owner's
+# account; this file describes them so the deploy is one button.
+services:
+  - type: web
+    name: support-approval-queue
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.automation
+    healthCheckPath: /health
+    envVars:
+      - key: AUTOMATION_DSN
+        fromDatabase:
+          name: support-approval-db
+          property: connectionString
+
+databases:
+  - name: support-approval-db
+    plan: free
+    databaseName: approval
+    user: approval

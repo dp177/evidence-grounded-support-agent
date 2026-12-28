@@ -139,3 +139,12 @@ def test_audit_log_is_append_only_and_sequenced(conn):
     with pytest.raises(Exception):
         conn.execute("update audit_events set event_type = 'TAMPERED' where id = 1")
     conn.rollback()
+
+
+def test_health_reports_the_database(dsn):
+    import os
+    os.environ["AUTOMATION_DSN"] = dsn
+    from fastapi.testclient import TestClient
+    from automation.api import app
+    client = TestClient(app)
+    assert client.get("/health").json() == {"status": "ok"}

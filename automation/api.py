@@ -38,6 +38,14 @@ class DecisionRequest(BaseModel):
     edited_reply: str | None = None
 
 
+@app.get("/health")
+def health():
+    """Readiness: the process is up and the database answers."""
+    with db() as conn:
+        conn.execute("select 1").fetchone()
+    return {"status": "ok"}
+
+
 @app.post("/ingest", status_code=202)
 def ingest(req: IngestRequest):
     with db() as conn:
