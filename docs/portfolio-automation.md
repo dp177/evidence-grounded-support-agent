@@ -42,11 +42,11 @@ design, and the database enforces it."
 deterministic rule baseline, routing that stores its reason, drafts that may only state
 extracted facts, approval with one winner, and an outbox instead of a send.
 
-**Measured:** whole-record accuracy 36.9% [27.4-47.6] on 84 real support messages with
+**Measured:** whole-record accuracy 25.0% [17.0-35.2] on 84 real support messages with
 adjudicated intent labels; intent 72.2% precision at 85.7% coverage; urgency 47.9%. The
 baseline is deliberately untuned, and its weakness is the argument for the LLM extractor.
 
-**The line to say:** "37% with an interval of 27 to 48 is what the LLM has to beat, and I
+**The line to say:** "25% with an interval of 17 to 35 is what the model has to beat, and I
 can tell you which field it wins on."
 
 ## How they fit together
