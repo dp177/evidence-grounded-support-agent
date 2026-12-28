@@ -118,3 +118,10 @@ create trigger audit_events_no_update before update or delete on audit_events
 
 create index if not exists jobs_claim_idx on jobs (status, run_after, id);
 create index if not exists dispatches_claim_idx on dispatches (status, id);
+
+create table if not exists eval_runs (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  runs_scored int not null,
+  metrics jsonb not null
+);

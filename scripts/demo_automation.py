@@ -66,6 +66,11 @@ print("9. drain again (nothing left):", client.post("/dispatch/drain").json())
 print("\nsink_messages:", conn.execute("select count(*) as n from sink_messages").fetchone()["n"])
 print("dispatches:", [(str(r["case_id"])[:8], r["idempotency_key"][-12:], r["status"])
                       for r in conn.execute("select * from dispatches order by id").fetchall()])
+from automation import evaluation  # noqa: E402
+
+print("\neval harness:")
+print(evaluation.format_report(evaluation.record(conn)))
+
 print("\naudit trail:")
 for r in conn.execute("select aggregate_type, aggregate_id, seq, event_type, actor_type, "
                       "actor_id from audit_events order by id").fetchall():
