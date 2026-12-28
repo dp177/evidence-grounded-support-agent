@@ -93,3 +93,20 @@ Reason: the previous project's weakest claim was an unverified accuracy figure. 
 measured 78% with an interval is worth more in an interview than an unmeasured 95%,
 and it cannot be taken apart by one follow-up question.
 
+## D10 - Intent gate threshold set at 0.22 from the coverage/precision curve
+
+Auto-answer only when the intent model's top probability is at least 0.22. Measured
+out-of-fold on the 175 adjudicated messages (scripts/eval_real_pipeline.py):
+
+| threshold | coverage | accuracy of auto-answered |
+| --- | --- | --- |
+| 0.10 | 100.0% | 61.1% [53.8-68.1] |
+| 0.15 | 71.4% | 76.0% [67.8-82.6] |
+| 0.18 | 49.7% | 86.2% [77.4-91.9] |
+| 0.22 | 33.1% | 93.1% [83.6-97.3] |
+| 0.30 | 18.3% | 100.0% [89.3-100.0] |
+
+Reason: a wrong auto-answer costs more than a review, so the threshold sits where a
+wrong auto-answer stays under roughly one in fourteen while a third of traffic still
+clears without a human. The number is a measured choice, not a guess, and the table
+is reproducible from the repo.
