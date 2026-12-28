@@ -55,8 +55,10 @@ disclosure of another customer's data (decision D2).
   ships a deterministic stub; the adapter that calls `src/support_agent` (torch,
   sentence-transformers) is next. Every number quoted before that adapter exists is a
   stub number and is labelled as one.
-- **No eval scoring yet.** The harness that scores every run and writes an `eval_runs` row
-  is not written (decision D9 says no README number without it).
+- **Eval scoring exists but only on stub data.** `python3 -m automation.evaluation` scores
+  every recorded run (auto-approve, review, block, gate pass, edit, dispatch rates, each
+  with a 95% Wilson interval) and stores the result in `eval_runs`. Until the real pipeline
+  adapter exists, the numbers describe the stub, not the support agent.
 - **No auth, no webhook signature verification, no rate limiting.** `/ingest` is open on
   localhost; a real deployment needs an HMAC check and per-sender limits.
 - **No UI.** The queue is JSON over HTTP; a review page comes after the numbers exist.
