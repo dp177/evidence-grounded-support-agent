@@ -15,3 +15,13 @@ transactional audit writes are the mechanisms being demonstrated. SQLite seriali
 writers, so the same tests would prove nothing about the design. SQLite stays
 acceptable only for throwaway local scripts.
 
+## D2 - Split gate outcomes into PASS, REVIEW_REQUIRED and HARD_BLOCK
+
+Replace "any gate failed -> human review" with three outcomes.
+
+Reason: an ordinary Approve button must not be able to authorise every failure. An
+uncertain intent is a fair candidate for review; a possible disclosure of another
+customer's data is not something a reviewer should be able to click through. PASS is
+eligible for auto-approval under policy, REVIEW_REQUIRED may be approved or corrected
+by a human, HARD_BLOCK cannot be dispatched by ordinary approval at all.
+
