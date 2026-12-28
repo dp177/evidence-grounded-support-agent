@@ -83,3 +83,13 @@ Reason: the owner's constraint for this build, and it keeps the demo reproducibl
 anyone who clones the repo. The adapter also makes the eval harness able to run a
 deterministic stub model in CI.
 
+## D9 - Every README number comes from a reproducible run with a confidence interval
+
+No number goes into a README unless an eval command in the repo produced it, on a
+dataset in the repo, with the sample size and interval printed alongside it. Failures
+and the bad numbers stay in.
+
+Reason: the previous project's weakest claim was an unverified accuracy figure. A
+measured 78% with an interval is worth more in an interview than an unmeasured 95%,
+and it cannot be taken apart by one follow-up question.
+
