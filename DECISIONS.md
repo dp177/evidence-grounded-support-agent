@@ -64,3 +64,12 @@ Reason: the roles name n8n or Make explicitly, and a hand-written Python orchest
 does not demonstrate that tool. n8n alone cannot prove crash recovery or exactly-once
 CRM writes, so the durable core stays in code and n8n calls it.
 
+## D7 - Project 3 is evaluation-first
+
+Build the labelled set, the extraction schema, the abstention rule and the scoring
+harness before any reply drafting polish. The README number comes from that harness.
+
+Reason: email-to-action with an LLM is a tutorial until it can say how often it is
+right, on which fields, and when it refuses. Whole-record accuracy is the headline
+metric because a record with one wrong field is a wrong record.
+
