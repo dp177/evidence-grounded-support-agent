@@ -110,3 +110,19 @@ Reason: a wrong auto-answer costs more than a review, so the threshold sits wher
 wrong auto-answer stays under roughly one in fourteen while a third of traffic still
 clears without a human. The number is a measured choice, not a guess, and the table
 is reproducible from the repo.
+## D11 - The internal hop uses a service token; the provider hop keeps HMAC
+
+n8n's Code node runs in a task-runner sandbox that disallows `require('crypto')` and does
+not expose a `crypto` global, so a workflow cannot compute Meta's HMAC over the body.
+
+So the engine accepts either proof, and the caller decides which one applies:
+
+| Caller | Proof |
+| --- | --- |
+| A provider calling `/webhooks/whatsapp` directly | `x-hub-signature-256`, HMAC over the raw body |
+| The internal orchestrator (n8n) calling it from inside the deployment | `x-automation-token`, compared in constant time against `AUTOMATION_TOKEN` |
+
+Reason: the alternative was leaving n8n unable to call the engine, or replacing the
+provider's signature check with a token for everyone. Naming which caller uses which proof
+keeps the provider path exactly as it was, and it is the split a real deployment has: the
+edge verifies the provider, the internal network carries a service credential.
