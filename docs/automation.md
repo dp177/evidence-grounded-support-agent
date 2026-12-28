@@ -51,10 +51,16 @@ disclosure of another customer's data (decision D2).
 
 ## What is not built yet
 
-- **The real pipeline is not wired in.** `automation/pipeline.py` defines the boundary and
-  ships a deterministic stub; the adapter that calls `src/support_agent` (torch,
-  sentence-transformers) is next. Every number quoted before that adapter exists is a
-  stub number and is labelled as one.
+- **The adapter is an extractive baseline, not the LLM pipeline.** `automation/pipeline_real.py`
+  classifies with TF-IDF + logistic regression on the 175 adjudicated golden messages and
+  drafts the closest historical resolution from 100 real cases. The LLM generator in
+  `src/support_agent/generation` still needs torch and sentence-transformers before it can
+  be wired behind the same interface.
+- **Real numbers, with their caveat.** `docs/real-pipeline-numbers.txt` is the output of
+  `scripts/eval_real_pipeline.py`: 61.1% 14-way intent accuracy [53.8-68.1] out of fold, and
+  at the 0.22 gate threshold 33.1% of messages auto-answer at 93.1% accuracy [83.6-97.3].
+  The 81.1% auto-pass figure further down that file is in-sample, because the shipped model
+  is trained on all 175 messages; the out-of-fold table is the honest one.
 - **Eval scoring exists but only on stub data.** `python3 -m automation.evaluation` scores
   every recorded run (auto-approve, review, block, gate pass, edit, dispatch rates, each
   with a 95% Wilson interval) and stores the result in `eval_runs`. Until the real pipeline
