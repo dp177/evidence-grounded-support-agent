@@ -15,7 +15,7 @@ def dsn() -> str:
 
 
 def connect(conninfo: str | None = None) -> psycopg.Connection:
-    return psycopg.connect(conninfo or dsn(), row_factory=dict_row, autocommit=False)
+    return psycopg.connect(conninfo or dsn(), row_factory=dict_row, autocommit=True)
 
 
 def apply_schema(conn: psycopg.Connection) -> None:

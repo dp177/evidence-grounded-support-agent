@@ -44,12 +44,13 @@ def ingest(req: IngestRequest):
         out = service.ingest(conn, req.source, req.external_id, req.customer_ref, req.body)
     if out["duplicate"]:
         return {"duplicate": True, **out}
-    job = None
+    # Process the run we just created, in the request, so the demo and the tests
+    # do not need a background loop. The worker path is identical.
     with db() as conn:
-        job = service.claim_job(conn)
-        if job is not None:
-            service.process_run(conn, job["payload"]["run_id"], _pipeline)
-            service.finish_job(conn, job["id"])
+        service.process_run(conn, out["run_id"], _pipeline)
+        conn.execute("update jobs set status = 'DONE' where kind = 'process_run' "
+                     "and payload->>'run_id' = %s", (out["run_id"],))
+        conn.commit()
     with db() as conn:
         run = conn.execute("select status from processing_runs where id = %s",
                            (out["run_id"],)).fetchone()
