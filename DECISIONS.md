@@ -55,3 +55,12 @@ request is indistinguishable from a lost one. Doing the work later, from a durab
 is what makes at-least-once delivery survivable; doing it inside the request makes
 timeouts create duplicates.
 
+## D6 - Project 2 uses real n8n for orchestration
+
+Self-hosted n8n (free, community edition) drives the workflow steps; a small FastAPI
+service owns the durable state, idempotency keys and the audit log.
+
+Reason: the roles name n8n or Make explicitly, and a hand-written Python orchestrator
+does not demonstrate that tool. n8n alone cannot prove crash recovery or exactly-once
+CRM writes, so the durable core stays in code and n8n calls it.
+
