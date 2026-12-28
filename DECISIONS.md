@@ -25,3 +25,12 @@ customer's data is not something a reviewer should be able to click through. PAS
 eligible for auto-approval under policy, REVIEW_REQUIRED may be approved or corrected
 by a human, HARD_BLOCK cannot be dispatched by ordinary approval at all.
 
+## D3 - Project 1 v1 disables real sending; dispatch goes to a local sink
+
+No live outbound channel in the first release. Every approved dispatch is written to a
+local sink adapter (a table plus a file) that stands in for the email or helpdesk API.
+
+Reason: the project is about reliable, auditable automation, and a real send to a real
+customer cannot be undone. A sink proves the same state machine, retry and idempotency
+paths without spending money or risking an unintended message to a stranger.
+
