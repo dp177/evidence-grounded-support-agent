@@ -5,6 +5,7 @@ services:
     name: support-approval-queue
     runtime: docker
     plan: free
+    region: virginia
     dockerfilePath: ./Dockerfile.automation
     healthCheckPath: /health
     envVars:
