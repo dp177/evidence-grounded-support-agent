@@ -148,3 +148,16 @@ def test_health_reports_the_database(dsn):
     from automation.api import app
     client = TestClient(app)
     assert client.get("/health").json() == {"status": "ok"}
+
+
+def test_root_serves_a_landing_page(dsn):
+    """The deployed root is what a reader opens first: it must render as HTML."""
+    import os
+    os.environ["AUTOMATION_DSN"] = dsn
+    from fastapi.testclient import TestClient
+    from automation.api import app
+    r = TestClient(app).get("/")
+    assert r.status_code == 200
+    assert "text/html" in r.headers["content-type"]
+    assert "Approval-queue support agent" in r.text
+    assert "61.1%" in r.text
