@@ -1,0 +1,39 @@
+Live deployment check, 29 December 2026
+========================================
+URL: https://support-approval-queue.onrender.com
+Plan: Render Free (docker, Dockerfile.automation), database: Render Postgres Free,
+same region (Virginia). Free instances sleep when idle; the first request after a
+sleep took about 50 seconds in these probes.
+
+What the deployed instance actually answered:
+
+$ curl https://support-approval-queue.onrender.com/health
+{"status":"ok"}
+
+  /health runs "select 1" through the application's own connection, so this is the
+  service talking to its database, not a static page.
+
+$ curl -X POST https://support-approval-queue.onrender.com/ingest \
+    -H 'Content-Type: application/json' \
+    -d '{"source":"zendesk","external_id":"live-demo-2","customer_ref":"cust-42",
+         "body":"My order 88112 never arrived and I want a refund"}'
+{"duplicate":false,"run_id":"b1e4c4e4-829f-4bcc-b2c4-7e6ecc52bd64",
+ "run_status":"REVIEW_REQUIRED","case_id":"fb83f840-9097-421d-95a5-4d5d2ff2b5e0",
+ "case_status":"PENDING"}
+
+$ curl https://support-approval-queue.onrender.com/review/cases
+{"count":1,"cases":[{"id":"fb83f840-9097-421d-95a5-4d5d2ff2b5e0","status":"PENDING",
+ "current_proposal_version":1,"block_reason":null,
+ "run_id":"b1e4c4e4-829f-4bcc-b2c4-7e6ecc52bd64",
+ "body":"My order 88112 never arrived and I want a refund",
+ "reply_text":"Here is what we can do about your refund: we have started the standard process.",
+ "intent":"refund"}]}
+
+Two things this proves that /health does not: the pipeline runs end to end on the
+deployed copy, and the money-movement message is held for a human instead of being
+answered automatically.
+
+The first deployment of this image answered /health and then returned 500 on /ingest:
+nothing applied automation/schema.sql outside the tests, so the deployed database had
+no tables. The app now applies the schema in a FastAPI lifespan hook (every statement
+is "create table if not exists"), which is what made the requests above work.
