@@ -35,6 +35,12 @@ accuracy [83.6-97.3]. The LLM generator is not wired in yet; that is a TF-IDF ba
 
 # 📖 Table of Contents
 
+> **Live demo:** https://support-approval-queue.onrender.com  
+> Free tier, so it sleeps when idle and the first request can take ~50 seconds.
+> The free Postgres behind it expires on 28 January 2027; docs/live-deploy.txt has the
+> exact requests and responses recorded against this deployment.
+
+
 | # | Chapter | Section |
 |---|---------|---------|
 | **I** | [**The Problem**](#i-the-problem) | [1.1 Assignment Brief](#11-assignment-brief) · [1.2 Brand Selection](#12-brand-selection-amazonhelp) · [1.3 Operational Definition of "Good"](#13-operational-definition-of-good) · [1.4 What We Chose NOT to Build](#14-what-we-chose-not-to-build) |
