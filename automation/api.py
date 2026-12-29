@@ -65,7 +65,7 @@ HOME = """<!doctype html>
   p { margin: 0 0 1rem; }
   .num { border-left: 3px solid #1d1d1b; padding: .2rem 0 .2rem 1rem; }
   code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86rem; }
-  pre { background: #f1f0ec; padding: .85rem 1rem; overflow-x: auto; border-radius: 4px; }
+  pre { background: #f1f0ec; padding: .85rem 1rem; border-radius: 4px; white-space: pre-wrap; word-break: break-word; }
   ul { padding-left: 1.1rem; }
   li { margin-bottom: .5rem; }
   a { color: #1d1d1b; }
