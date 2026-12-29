@@ -2,16 +2,27 @@
 from __future__ import annotations
 
 import os
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from . import service
-from .db import connect
+from .db import apply_schema, connect
 from .pipeline import StubPipeline
 
-app = FastAPI(title="Support approval automation")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # The deployed instance owns its schema: every table is created on boot with
+    # "if not exists", so a fresh database needs no manual migration step and a
+    # restart is a no-op. Locally the tests call apply_schema themselves.
+    with connect() as conn:
+        apply_schema(conn)
+    yield
+
+
+app = FastAPI(title="Support approval automation", lifespan=lifespan)
 
 _pipeline = StubPipeline()
 
